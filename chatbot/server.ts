@@ -10,7 +10,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: resolve(process.cwd(), '.env.local') });
 
 const app = express();
-const port = Number(process.env.CHATBOT_PORT || 3101);
+const port = Number(process.env.PORT || process.env.CHATBOT_PORT || 3101);
 const maxChars = 1600;
 const maxHistory = 12;
 const rateWindowMs = 60_000;
@@ -96,6 +96,14 @@ Verified portfolio facts:
   }
 });
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Portfolio chatbot API ready at http://127.0.0.1:${port}`);
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Chat API route not found.' }));
+
+if (process.env.NODE_ENV === 'production') {
+  const distPath = resolve(process.cwd(), 'dist');
+  app.use(express.static(distPath));
+  app.get('*', (_req, res) => res.sendFile(resolve(distPath, 'index.html')));
+}
+
+app.listen(port, '0.0.0.0', () => {
+  console.log(`Portfolio app ready on port ${port}`);
 });

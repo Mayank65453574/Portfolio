@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "concurrently -k -n web,api \"npm:dev:web\" \"npm:dev:api\"", "dev:web": "vite --host 127.0.0.1 --port 5188 --strictPort", "dev:api": "tsx watch chatbot/server.ts", "build": "tsc -b && vite build", "preview": "vite preview"},
+  "scripts": {"dev": "concurrently -k -n web,api \"npm:dev:web\" \"npm:dev:api\"", "dev:web": "vite --host 127.0.0.1 --port 5188 --strictPort", "dev:api": "tsx watch chatbot/server.ts", "build": "tsc -b && vite build && tsc -p tsconfig.server.json", "start": "node dist-server/chatbot/server.js", "preview": "vite preview"},
   "dependencies": {"@langchain/core": "^0.3.79", "@langchain/groq": "^0.2.3", "dotenv": "^16.4.7", "express": "^4.21.2", "react": "^18.3.1", "react-dom": "^18.3.1", "three": "^0.150.1"},
   "devDependencies": {"@types/express": "^5.0.0", "@types/node": "^22.10.2", "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@types/three": "^0.150.0", "@vitejs/plugin-react": "^4.3.4", "concurrently": "^9.1.0", "tsx": "^4.19.2", "typescript": "~5.6.3", "vite": "^5.4.10"}
 }
