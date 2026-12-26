@@ -19,6 +19,25 @@ const rateLimit = new Map<string, { count: number; expiresAt: number }>();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '20kb' }));
 
+const allowedOrigins = new Set((process.env.CORS_ORIGINS || [
+  'http://localhost:5173', 'http://127.0.0.1:5173',
+  'http://localhost:5188', 'http://127.0.0.1:5188',
+].join(',')).split(',').map((origin) => origin.trim()).filter(Boolean));
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.vary('Origin');
+  }
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
+
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 app.post('/api/chat', (req: Request, res: Response, next: NextFunction) => {

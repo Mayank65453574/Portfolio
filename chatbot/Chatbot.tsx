@@ -7,6 +7,8 @@ const welcome: ChatMessage = {
   content: 'Hey! Ask me about Mayank’s cybersecurity skills, projects, education, or experience.',
 };
 const suggestions = ['Tell me about the SOC Home Lab', 'What tools does Mayank use?', 'How can I contact him?'];
+const chatApiBase = import.meta.env.VITE_CHAT_API_URL?.replace(/\/$/, '')
+  || (import.meta.env.DEV ? 'https://mayank-portfolio-v6ev.onrender.com' : '');
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -28,7 +30,7 @@ export default function Chatbot() {
     setDraft('');
     setBusy(true);
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${chatApiBase}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: conversation }),
