@@ -246,10 +246,12 @@ function HakiIntro({ opening = false }: { opening?: boolean }) {
     <div className="haki-ring haki-ring-one" /><div className="haki-ring haki-ring-two" />
     {opening && <svg className="haki-ray" viewBox="0 0 100 100" preserveAspectRatio="none">
       <defs><linearGradient id="haki-ray-gradient" x1="1" y1="1" x2="0" y2="0"><stop stopColor="#ff245e" stopOpacity="0" /><stop offset=".72" stopColor="#ff527e" /><stop offset="1" stopColor="#fff4ff" /></linearGradient></defs>
-      <path className="haki-ray-glow" d="M50 50 L5 5" pathLength="100" />
-      <path className="haki-ray-core" d="M50 50 L5 5" pathLength="100" />
+      <path className="haki-ray-glow" d="M50 50 C40 54 24 21 5 5" pathLength="100" />
+      <path className="haki-ray-core" d="M50 50 C40 54 24 21 5 5" pathLength="100" />
       <circle className="haki-ray-hit" cx="5" cy="5" r="1.1" />
-      <circle className="haki-ray-dot" cx="50" cy="50" r="1.15" />
+      <circle className="haki-ray-dot" cx="50" cy="50" r="1.15">
+        <animateMotion dur=".78s" begin="1s" calcMode="spline" keyTimes="0;1" keySplines=".2 .65 .25 1" path="M0 0 C-10 4 -28 -19 -45 -45" fill="freeze" />
+      </circle>
     </svg>}
     {!opening && <div className="haki-caption"><span>WILL / UNLEASHED</span><i /><span>PORTFOLIO ACCESS GRANTED</span></div>}
   </div>;
@@ -385,7 +387,7 @@ function App() {
   };
   useEffect(() => {
     setOpeningIntro(true);
-    const timer = window.setTimeout(() => setOpeningIntro(false), 1000);
+    const timer = window.setTimeout(() => setOpeningIntro(false), 1800);
     return () => window.clearTimeout(timer);
   }, []);
   useEffect(() => () => { if (introTimer.current !== null) window.clearTimeout(introTimer.current); introTimer.current = null; }, []);
