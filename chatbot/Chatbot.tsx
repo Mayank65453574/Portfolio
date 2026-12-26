@@ -33,11 +33,19 @@ export default function Chatbot() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: conversation }),
       });
-      const data = await response.json() as { answer?: string; error?: string };
+      const raw = await response.text();
+      let data: { answer?: string; error?: string };
+      try {
+        data = JSON.parse(raw) as { answer?: string; error?: string };
+      } catch {
+        throw new Error('The chat service is unavailable. Start the project with npm run dev and try again.');
+      }
       if (!response.ok || !data.answer) throw new Error(data.error || 'The assistant could not answer just now.');
       setMessages(current => [...current, { role: 'assistant' as const, content: data.answer! }].slice(-12));
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'The assistant could not answer just now.';
+      const message = error instanceof TypeError
+        ? 'Could not reach the chat service. Start the project with npm run dev and try again.'
+        : error instanceof Error ? error.message : 'The assistant could not answer just now.';
       setMessages(current => [...current, { role: 'assistant' as const, content: message }].slice(-12));
     } finally {
       setBusy(false);
