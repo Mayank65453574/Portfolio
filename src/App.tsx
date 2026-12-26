@@ -239,17 +239,19 @@ function Brand({ onHover }: { onHover: () => void }) {
   </div>;
 }
 
-function HakiIntro() {
-  return <div className="haki-intro" aria-hidden="true">
+function HakiIntro({ opening = false }: { opening?: boolean }) {
+  return <div className={opening ? 'haki-intro haki-opening' : 'haki-intro'} aria-hidden="true">
     <img className="haki-reference-animation" src="https://media.tenor.com/HNGSkAlJCRkAAAAC/luffy-gear-5-gear-5.gif" alt="" />
     <div className="haki-aura" />
     <div className="haki-ring haki-ring-one" /><div className="haki-ring haki-ring-two" />
-    <svg className="haki-ray" viewBox="0 0 100 100" preserveAspectRatio="none">
+    {opening && <svg className="haki-ray" viewBox="0 0 100 100" preserveAspectRatio="none">
       <defs><linearGradient id="haki-ray-gradient" x1="1" y1="1" x2="0" y2="0"><stop stopColor="#ff245e" stopOpacity="0" /><stop offset=".72" stopColor="#ff527e" /><stop offset="1" stopColor="#fff4ff" /></linearGradient></defs>
       <path className="haki-ray-glow" d="M50 50 L5 5" pathLength="100" />
       <path className="haki-ray-core" d="M50 50 L5 5" pathLength="100" />
       <circle className="haki-ray-hit" cx="5" cy="5" r="1.1" />
-    </svg>
+      <circle className="haki-ray-dot" cx="50" cy="50" r="1.15" />
+    </svg>}
+    {!opening && <div className="haki-caption"><span>WILL / UNLEASHED</span><i /><span>PORTFOLIO ACCESS GRANTED</span></div>}
   </div>;
 }
 
@@ -374,16 +376,19 @@ function App() {
   const [openTag, setOpenTag] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<(typeof projectCards)[number] | null>(null);
   const [hakiActive, setHakiActive] = useState(false);
+  const [openingIntro, setOpeningIntro] = useState(false);
   const introTimer = useRef<number | null>(null);
   const playIntro = () => {
     if (introTimer.current !== null) return;
     setHakiActive(true);
-    introTimer.current = window.setTimeout(() => { setHakiActive(false); introTimer.current = null; }, 1000);
+    introTimer.current = window.setTimeout(() => { setHakiActive(false); introTimer.current = null; }, 2600);
   };
   useEffect(() => {
-    playIntro();
-    return () => { if (introTimer.current !== null) window.clearTimeout(introTimer.current); introTimer.current = null; };
+    setOpeningIntro(true);
+    const timer = window.setTimeout(() => setOpeningIntro(false), 1000);
+    return () => window.clearTimeout(timer);
   }, []);
+  useEffect(() => () => { if (introTimer.current !== null) window.clearTimeout(introTimer.current); introTimer.current = null; }, []);
   return <>
     <ParticleField />
     <main className="ui">
@@ -400,6 +405,7 @@ function App() {
       </aside>
     </main>
     <Chatbot />
+    {openingIntro && <HakiIntro opening />}
     {hakiActive && <HakiIntro />}
     {openTag && <TopicViewer topic={openTag} onSelect={next => { setActiveTag(next); setOpenTag(next); }} onClose={() => setOpenTag(null)} />}
     {selectedProject && <ProjectOverlay project={selectedProject} index={projectCards.indexOf(selectedProject)} onClose={() => setSelectedProject(null)} />}
