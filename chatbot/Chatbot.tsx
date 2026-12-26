@@ -8,7 +8,7 @@ const welcome: ChatMessage = {
 };
 const suggestions = ['Tell me about the SOC Home Lab', 'What tools does Mayank use?', 'How can I contact him?'];
 const chatApiBase = import.meta.env.VITE_CHAT_API_URL?.replace(/\/$/, '')
-  || (import.meta.env.DEV ? 'https://mayank-portfolio-v6ev.onrender.com' : '');
+  || 'https://mayank-portfolio-v6ev.onrender.com';
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);

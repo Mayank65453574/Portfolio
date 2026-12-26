@@ -21,3 +21,4 @@ The root `render.yaml` defines one Node web service. It builds the React site an
 4. Deploy the Blueprint. Use the Render service URL as the live portfolio URL; chat requests then reach `/api/chat` on that same service.
 
 For local development, use `npm run dev` and keep `GROQ_API_KEY` in the ignored `.env.local` file.
+The frontend defaults to the Render API URL, so Vercel and local builds work without exposing the Groq key. Set `VITE_CHAT_API_URL` only if you move the API to a different host.
