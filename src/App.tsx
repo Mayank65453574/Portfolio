@@ -244,7 +244,12 @@ function HakiIntro() {
     <img className="haki-reference-animation" src="https://media.tenor.com/HNGSkAlJCRkAAAAC/luffy-gear-5-gear-5.gif" alt="" />
     <div className="haki-aura" />
     <div className="haki-ring haki-ring-one" /><div className="haki-ring haki-ring-two" />
-    <div className="haki-caption"><span>WILL / UNLEASHED</span><i /><span>PORTFOLIO ACCESS GRANTED</span></div>
+    <svg className="haki-ray" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs><linearGradient id="haki-ray-gradient" x1="1" y1="1" x2="0" y2="0"><stop stopColor="#ff245e" stopOpacity="0" /><stop offset=".72" stopColor="#ff527e" /><stop offset="1" stopColor="#fff4ff" /></linearGradient></defs>
+      <path className="haki-ray-glow" d="M50 50 L5 5" pathLength="100" />
+      <path className="haki-ray-core" d="M50 50 L5 5" pathLength="100" />
+      <circle className="haki-ray-hit" cx="5" cy="5" r="1.1" />
+    </svg>
   </div>;
 }
 
@@ -370,17 +375,19 @@ function App() {
   const [selectedProject, setSelectedProject] = useState<(typeof projectCards)[number] | null>(null);
   const [hakiActive, setHakiActive] = useState(false);
   const introTimer = useRef<number | null>(null);
-  useEffect(() => () => { if (introTimer.current !== null) window.clearTimeout(introTimer.current); }, []);
   const playIntro = () => {
     if (introTimer.current !== null) return;
     setHakiActive(true);
-    introTimer.current = window.setTimeout(() => { setHakiActive(false); introTimer.current = null; }, 2600);
+    introTimer.current = window.setTimeout(() => { setHakiActive(false); introTimer.current = null; }, 1000);
   };
+  useEffect(() => {
+    playIntro();
+    return () => { if (introTimer.current !== null) window.clearTimeout(introTimer.current); introTimer.current = null; };
+  }, []);
   return <>
     <ParticleField />
     <main className="ui">
       <Brand onHover={playIntro} />
-      <div className="counter" aria-label="3 projects">03</div>
       <div className="tags" aria-label="Project topics">{tags.map((tag) => <button type="button" className={activeTag === tag ? 'chip active' : 'chip'} onClick={() => { setActiveTag(tag); setOpenTag(current => current === tag ? null : tag); }} aria-expanded={openTag === tag} aria-controls="topic-viewer" key={tag}>{tag}</button>)}</div>
       <section className="list" aria-label="Featured work">
         {projectCards.map((card) => <article className="card" key={card.name}><button type="button" className="card-open" onClick={() => setSelectedProject(card)} aria-label={`Open ${card.fullTitle} project roadmap`}><div className="thumb"><video src={card.src} autoPlay muted loop playsInline preload="metadata" aria-label={`${card.name} preview`} /></div><div className="meta"><span>{card.name}</span><span>{card.detail}</span></div><span className="card-hint">OPEN PROJECT <b>↗</b></span></button></article>)}
